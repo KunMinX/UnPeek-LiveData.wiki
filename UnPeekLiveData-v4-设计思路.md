@@ -1,8 +1,3 @@
-我们在 UnPeekLiveData v3.0 基础上，参考小伙伴 [Flywith24](https://github.com/Flywith24) - [WrapperLiveData](https://github.com/Flywith24/WrapperLiveData) 遍历 ViewModelStore 思路，以此提升 “防止倒灌时机” 精准度。
-
-> 注：为在现有 AndroidX 源码背景下实现 "防倒灌机制"，**v4.0 对 Observe 方法使用做了微调**，改为分别针对 Activity/Fragment 提供 ObserveInActivity 和 ObserveInFragment 方法，具体缘由详见源码注释说明。
-
-&nbsp;
 
 ```java
 
@@ -13,7 +8,7 @@ import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.Observer;
 
 /**
- * TODO：UnPeekLiveData 的存在是为在 "重回二级页面" 场景下，解决 "数据倒灌" 问题。
+ * UnPeekLiveData 的存在是为在 "重回二级页面" 场景下，解决 "数据倒灌" 问题。
  * 对 "数据倒灌" 状况不理解小伙伴，可参考《LiveData 数据倒灌 背景缘由全貌 独家解析》解析
  * 
  * https://xiaozhuanlan.com/topic/6719328450
@@ -21,14 +16,14 @@ import androidx.lifecycle.Observer;
  * 本类参考官方 SingleEventLive 非入侵设计，
  * 及小伙伴 Flywith24 在 wrapperLiveData 中通过 ViewModelStore 来唯一确定订阅者思路，
  * 
- * TODO：当前最新版，我们透过对 ViewModelStore 内存地址遍历，
+ * 当前最新版，我们透过对 ViewModelStore 内存地址遍历，
  * 来确保：
  * 1.一条消息能被多个观察者消费
  * 2.消息被所有观察者消费完毕后才开始阻止倒灌
  * 3.可以通过 clear 方法手动将消息从内存中移除
  * 4.让非入侵设计成为可能，遵循开闭原则
  * 
- * TODO：增加一层 ProtectedUnPeekLiveData，
+ * 增加一层 ProtectedUnPeekLiveData，
  * 用于限制从 Activity/Fragment 推送数据，推送数据务必通过唯一可信源来分发，
  * 如这么说无体会，详见：
  * https://xiaozhuanlan.com/topic/6719328450 和 https://xiaozhuanlan.com/topic/0168753249
@@ -49,7 +44,7 @@ public class UnPeekLiveDataV4<T> extends ProtectedUnPeekLiveDataV4<T> {
     }
 
     /**
-     * TODO：Tip：请勿在 UnPeekLiveData 中使用 observe 方法。
+     * Tip：请勿在 UnPeekLiveData 中使用 observe 方法。
      * 取而代之，在 Activity 和 fragment 中分别使用 observeInActivity 和 observeInFragment 来观察。
      * 
      * 2020.10.15 背景缘由：
@@ -72,7 +67,7 @@ public class UnPeekLiveDataV4<T> extends ProtectedUnPeekLiveDataV4<T> {
     }
 
     /**
-     * TODO：Tip：请勿在 UnPeekLiveData 中使用 observeForever 方法。
+     * Tip：请勿在 UnPeekLiveData 中使用 observeForever 方法。
      * 
      * 2020.8.1 背景缘由：
      * UnPeekLiveData 主要用于表现层 页面转场 和 页面间通信 场景非粘性消息分发，
@@ -147,7 +142,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * TODO：UnPeekLiveData 的存在是为在 "重回二级页面" 场景下，解决 "数据倒灌" 问题。
+ * UnPeekLiveData 的存在是为在 "重回二级页面" 场景下，解决 "数据倒灌" 问题。
  * 对 "数据倒灌" 状况不理解小伙伴，可参考《LiveData 数据倒灌 背景缘由全貌 独家解析》解析
  * 
  * https://xiaozhuanlan.com/topic/6719328450
@@ -155,14 +150,14 @@ import java.util.Map;
  * 本类参考官方 SingleEventLive 非入侵设计，
  * 及小伙伴 Flywith24 在 wrapperLiveData 中通过 ViewModelStore 来唯一确定订阅者思路，
  * 
- * TODO：当前最新版，我们透过对 ViewModelStore 内存地址遍历，
+ * 当前最新版，我们透过对 ViewModelStore 内存地址遍历，
  * 来确保：
  * 1.一条消息能被多个观察者消费
  * 2.消息被所有观察者消费完毕后才开始阻止倒灌
  * 3.可以通过 clear 方法手动将消息从内存中移除
  * 4.让非入侵设计成为可能，遵循开闭原则
  * 
- * TODO：增加一层 ProtectedUnPeekLiveData，
+ * 增加一层 ProtectedUnPeekLiveData，
  * 用于限制从 Activity/Fragment 推送数据，推送数据务必通过唯一可信源来分发，
  * 如这么说无体会，详见：
  * https://xiaozhuanlan.com/topic/6719328450 和 https://xiaozhuanlan.com/topic/0168753249
