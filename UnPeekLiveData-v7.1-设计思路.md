@@ -14,7 +14,7 @@ import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * TODO V7 版源码完善自小伙伴 RebornWolfman 在 issue 中分享，
+ * TODO V7.1 版源码完善自小伙伴 RebornWolfman 在 issue 中分享，
  * https://github.com/KunMinX/UnPeek-LiveData/issues/17
  * 
  * 相比 V6 版改进在于：
