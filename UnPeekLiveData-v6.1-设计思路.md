@@ -1,8 +1,3 @@
-### UnPeekLiveData v6.1 特点
-
-根据小伙伴 @[liweiGe](https://github.com/liweiGe) 的[启发](https://github.com/KunMinX/UnPeek-LiveData/issues/16)，我们将 state 演变为 ObserverProxy 字段来管理，从而使 Map 合二为一，代码逻辑进一步简化。
-
-&nbsp;
 
 ```java
 
