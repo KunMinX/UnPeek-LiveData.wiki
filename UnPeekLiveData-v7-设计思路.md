@@ -1,12 +1,3 @@
-感谢小伙伴 @[RebornWolfman](https://github.com/RebornWolfman) 的[分享](https://github.com/KunMinX/UnPeek-LiveData/issues/17)。
-
-相较上一版，V7 版源码在 "代理类/包装类" 自行维护一个版本号，在 UnPeekLiveData 中维护一个当前版本号，且分别在 setValue 和 Observe 时机改变和对齐版本号，如此使得无需额外管理 Observer Map，从而进一步规避内存管理问题，
-
-是继 V6 版源码以来，最简源码设计。
-
-> 具体可参见 UnPeekLiveData 最新源码及注释说明。
-
-&nbsp;
 
 ```java
 
