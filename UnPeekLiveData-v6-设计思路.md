@@ -1,12 +1,4 @@
-V6 版源码翻译和完善自小伙伴 @[wl0073921](https://github.com/wl0073921) 的[分享](https://github.com/KunMinX/UnPeek-LiveData/issues/11)。
 
-相比 V5 版改进之处在于，引入 Observer 代理类设计，这使页面旋屏重建时，无需通过反射方式跟踪和复用基类 Map 中 Observer，转而通过 removeObserver 方式自动移除和在页面重建后重建新 Observer，
-
-因而复杂度由原先分散于基类数据结构，到集中在 proxy 对象这一处，进一步方便源码逻辑阅读和后续修改。
-
-> 具体可参见 UnPeekLiveData 最新源码及注释说明。
-
-&nbsp;
 
 ```java
 
