@@ -183,11 +183,11 @@ public class ProtectedUnPeekLiveDataV4<T> extends LiveData<T> {
    * @param activity
    * @param observer
    */
-//    public void observeInActivity(@NonNull AppCompatActivity activity, @NonNull Observer<? super T> observer) {
-//        LifecycleOwner owner = activity;
-//        Integer storeId = System.identityHashCode(activity.getViewModelStore());
-//        observe(storeId, owner, observer);
-//    }
+  public void observeInActivity(@NonNull AppCompatActivity activity, @NonNull Observer<? super T> observer) {
+      LifecycleOwner owner = activity;
+      Integer storeId = System.identityHashCode(activity.getViewModelStore());
+      observe(storeId, owner, observer);
+  }
 
   /**
    * 适用于 fragment 的 observe UnPeek 方法
@@ -196,11 +196,11 @@ public class ProtectedUnPeekLiveDataV4<T> extends LiveData<T> {
    * @param fragment
    * @param observer
    */
-//    public void observeInFragment(@NonNull Fragment fragment, @NonNull Observer<? super T> observer) {
-//        LifecycleOwner owner = fragment.getViewLifecycleOwner();
-//        Integer storeId = System.identityHashCode(fragment.getViewModelStore());
-//        observe(storeId, owner, observer);
-//    }
+  public void observeInFragment(@NonNull Fragment fragment, @NonNull Observer<? super T> observer) {
+      LifecycleOwner owner = fragment.getViewLifecycleOwner();
+      Integer storeId = System.identityHashCode(fragment.getViewModelStore());
+      observe(storeId, owner, observer);
+  }
 
   /**
    * 通用的 observe UnPeek 方法
@@ -210,10 +210,11 @@ public class ProtectedUnPeekLiveDataV4<T> extends LiveData<T> {
    * @param store
    * @param observer
    */
-//    public void observeUnPeek(@NonNull LifecycleOwner owner, @NonNull ViewModelStore store, @NonNull Observer<? super T> observer) {
-//        Integer storeId = System.identityHashCode(store);
-//        observe(storeId, owner, observer);
-//    }
+  public void observeUnPeek(@NonNull LifecycleOwner owner, @NonNull ViewModelStore store, @NonNull Observer<? super T> observer) {
+      Integer storeId = System.identityHashCode(store);
+      observe(storeId, owner, observer);
+  }
+
   private void observe(@NonNull Integer storeId,
                        @NonNull LifecycleOwner owner,
                        @NonNull Observer<? super T> observer) {
