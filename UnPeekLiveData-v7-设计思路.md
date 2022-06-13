@@ -34,7 +34,10 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 
-
+/**
+ * TODO V7 版源码来自小伙伴 RebornWolfman 在 issue 中分享，
+ * https://github.com/KunMinX/UnPeek-LiveData/issues/17
+ */
 public class SimplePeekLiveData<T> extends LiveData<T> {
 
     private final AtomicInteger currentVersion = new AtomicInteger(-1);
