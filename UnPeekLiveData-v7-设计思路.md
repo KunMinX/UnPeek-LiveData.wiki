@@ -104,8 +104,7 @@ public class SimplePeekLiveData<T> extends LiveData<T> {
 
     private ObserverWrapper createObserverWrapper(@NonNull @NotNull Observer<? super T> observer, int version) {
 
-        //FIXME 
-        // KunMinX 注：此处或引入内存泄漏隐患，修复方案有 v7.1 和 v7.2 两种，后续皆采用 v7.2 方案。
+        //FIXME 注：此处或引入内存泄漏隐患，修复方案有 v7.1 和 v7.2 两种，后续皆采用 v7.2 方案。
 
         return new ObserverWrapper(observer, version);
     }
