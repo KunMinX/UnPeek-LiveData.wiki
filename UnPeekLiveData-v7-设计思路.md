@@ -1,3 +1,5 @@
+```java
+
 package com.example.roomdemo.livedatabus;
 
 import androidx.annotation.NonNull;
@@ -87,3 +89,5 @@ public class SimplePeekLiveData<T> extends LiveData<T> {
         super.removeObserver(createObserverWrapper(observer, -1));
     }
 }
+
+```
