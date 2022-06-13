@@ -13,6 +13,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 
+
 public class SimplePeekLiveData<T> extends LiveData<T> {
 
     private final AtomicInteger currentVersion = new AtomicInteger(-1);
@@ -81,6 +82,9 @@ public class SimplePeekLiveData<T> extends LiveData<T> {
     }
 
     private ObserverWrapper createObserverWrapper(@NonNull @NotNull Observer<? super T> observer, int version) {
+
+        //FIXME 此处或引入内存泄漏隐患，修复方案有 v7.1 和 v7.2 两种，后续皆采用 v7.2 方案。
+
         return new ObserverWrapper(observer, version);
     }
 
